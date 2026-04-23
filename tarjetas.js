@@ -1,16 +1,16 @@
-
-
 function crearTarjetas() {
     let contenido = "";
     let divTarjetas = document.getElementById("divTarjetas");
 
-    let txtDesde = document.getElementById("txtDesde");
-    let txtHasta = document.getElementById("txtHata");
+    let desde = Number(document.getElementById("txtDesde").value);
+    let hasta = Number(document.getElementById("txtHata").value);
+    let salto = Number(document.getElementById("txtSalto").value);
 
-    let desde = Number(txtDesde.value);
-    let hasta = Number(txtHasta.value);
+    if (salto <= 0) {
+        salto = 1; 
+    }
 
-    for (let i = desde; i <= hasta; i++) {
+    for (let i = desde; i <= hasta; i += salto) {
         contenido = contenido + "<div class='item'>" + i + "</div>";
     }
 
